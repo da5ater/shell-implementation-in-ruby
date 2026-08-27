@@ -8,5 +8,11 @@ while true
 
   break if (command == "exit")
 
-  $stdout.write("#{command}: command not found\n")
+  command_parts = command.split(" ")
+
+  if command_parts[0] == "echo"
+    puts command_parts[1..].join(" ") + "\n"
+  else
+    $stdout.write("#{command}: command not found\n")
+  end
 end
