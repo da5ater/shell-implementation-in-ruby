@@ -5,5 +5,5 @@ while true
   $stdout.flush()
   command = $stdin.gets()
   command = command ? command.chomp : ""
-  $stdout.write("#{command}: command not foun\n")
+  $stdout.write("#{command}: command not found\n")
 end
