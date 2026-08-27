@@ -5,5 +5,8 @@ while true
   $stdout.flush()
   command = $stdin.gets()
   command = command ? command.chomp : ""
+
+  break if (command == "exit")
+
   $stdout.write("#{command}: command not found\n")
 end
