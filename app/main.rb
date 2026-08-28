@@ -34,6 +34,8 @@ while true
     else
       $stdout.write("#{command_parts[1]}: not found\n")
     end
+  when "pwd"
+    Dir.pwd
   else
     if command_in_path?(command_parts[0])
       system(command)
