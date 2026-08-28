@@ -2,6 +2,16 @@
 
 valid_commands = %w[type echo exit]
 
+def command_in_path?(cmd)
+  path = ENV["PATH"].split(":")
+
+  for path_it in path
+    Dir.chdir(path) do
+      path_it if (FILE.exist?(path_it) && File.executable?(path_it))
+    end
+  end
+end
+
 while true
   $stdout.write("$ ")
   $stdout.flush()
@@ -25,15 +35,5 @@ while true
     end
   else
     $stdout.write("#{command}: command not found\n")
-  end
-end
-
-def command_in_path?(cmd)
-  path = ENV["PATH"].split(":")
-
-  for path_it in path
-    Dir.chdir(path) do
-      path_it if (FILE.exist?(path_it) && File.executable?(path_it))
-    end
   end
 end
