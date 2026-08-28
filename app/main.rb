@@ -7,7 +7,7 @@ def command_in_path?(cmd)
 
   for path_it in path
     full_path = File.join(path_it, cmd)
-    path_it if (File.file?(full_path) && File.executable?(full_path))
+    full_path if (File.file?(full_path) && File.executable?(full_path))
   end
 end
 
