@@ -1,6 +1,6 @@
 # TODO: Uncomment the code below to pass the first stage
 
-valid_commands = %w[type echo exit]
+valid_commands = %w[type echo exit pwd]
 
 def command_in_path?(cmd)
   path = ENV["PATH"].split(":")
