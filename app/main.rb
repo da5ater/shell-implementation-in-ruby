@@ -1,5 +1,7 @@
 # TODO: Uncomment the code below to pass the first stage
 
+valid_commands = %w[type echo exit]
+
 while true
   $stdout.write("$ ")
   $stdout.flush()
@@ -12,6 +14,8 @@ while true
 
   if command_parts[0] == "echo"
     puts command_parts[1..].join(" ") + "\n"
+  elsif command_parts[0] == "type" && valid_commands.include(command_parts[1])
+    $stdout.write("#{command_parts} is a shell builtin")
   else
     $stdout.write("#{command}: command not found\n")
   end
