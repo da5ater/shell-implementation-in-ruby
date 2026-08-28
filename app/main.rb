@@ -8,8 +8,8 @@ def command_in_path?(cmd)
   for path_it in path
     full_path = File.join(path_it, cmd)
     return full_path if (File.file?(full_path) && File.executable?(full_path))
-    return false
   end
+  return false
 end
 
 while true
