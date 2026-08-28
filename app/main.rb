@@ -15,7 +15,7 @@ while true
   case command_parts[0]
   when "echo"
     puts command_parts[1..].join(" ") + "\n"
-  when command_parts[0] == "type"
+  when "type"
     if valid_commands.include?(command_parts[1])
       $stdout.write("#{command_parts[1]} is a shell builtin\n")
     else
