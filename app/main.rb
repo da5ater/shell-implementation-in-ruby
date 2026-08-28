@@ -29,7 +29,7 @@ while true
       $stdout.write("#{command_parts[1]} is a shell builtin\n")
     elsif command_in_path?(command_parts[1])
       pth = command_in_path?(command_parts[1])
-      $stdout.write("#{command_parts[1]} is #{pth}")
+      $stdout.write("#{command_parts[1]} is #{pth}\n")
     else
       $stdout.write("#{command_parts[1]}: not found\n")
     end
