@@ -18,10 +18,22 @@ while true
   when "type"
     if valid_commands.include?(command_parts[1])
       $stdout.write("#{command_parts[1]} is a shell builtin\n")
+    elsif command_in_path?(command_parts[1])
+      $stdout.write("${command[1]} is #{command_in_path?(command_parts[1])}")
     else
       $stdout.write("#{command_parts[1]}: not found\n")
     end
   else
     $stdout.write("#{command}: command not found\n")
+  end
+end
+
+def command_in_path?(cmd)
+  path = ENV["PATH"].split(":")
+
+  for path_it in path
+    Dir.chdir(path) do
+      path_it if (FILE.exist?(path_it) && File.executable?(path_it))
+    end
   end
 end
