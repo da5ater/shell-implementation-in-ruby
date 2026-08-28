@@ -7,7 +7,11 @@ def command_in_path?(cmd)
 
   for path_it in path
     full_path = File.join(path_it, cmd)
-    full_path if (File.file?(full_path) && File.executable?(full_path))
+    if (File.file?(full_path) && File.executable?(full_path))
+      return full_path
+    else
+      return flase
+    end
   end
 end
 
