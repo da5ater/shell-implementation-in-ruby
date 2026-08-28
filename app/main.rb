@@ -35,6 +35,10 @@ while true
       $stdout.write("#{command_parts[1]}: not found\n")
     end
   else
-    $stdout.write("#{command}: command not found\n")
+    if command_in_path?(command_parts[1])
+      system(command)
+    else
+      $stdout.write("#{command}: command not found\n")
+    end
   end
 end
