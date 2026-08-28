@@ -37,8 +37,11 @@ while true
   when "pwd"
     $stdout.write(Dir.pwd + "\n")
   when "cd"
-
-     Dir.chdir(command_parts[1]) if File.exist?(command_parts[1])
+    if File.exist?(command_parts[1])
+      Dir.chdir(command_parts[1])
+    else
+      $stdout.write("cd: #{command_parts[1]}: No such file or directory\n")
+    end
   else
     if command_in_path?(command_parts[0])
       system(command)
