@@ -14,7 +14,7 @@ while true
 
   if command_parts[0] == "echo"
     puts command_parts[1..].join(" ") + "\n"
-  elsif command_parts[0] == "type" && valid_commands.include(command_parts[1])
+  elsif command_parts[0] == "type" && valid_commands.include?(command_parts[1])
     $stdout.write("#{command_parts} is a shell builtin")
   else
     $stdout.write("#{command}: command not found\n")
