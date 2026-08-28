@@ -7,11 +7,7 @@ def command_in_path?(cmd)
 
   for path_it in path
     full_path = File.join(path_it, cmd)
-    if (File.file?(full_path) && File.executable?(full_path))
-      return full_path
-    else
-      return flase
-    end
+    return full_path if (File.file?(full_path) && File.executable?(full_path))
   end
 end
 
@@ -32,9 +28,8 @@ while true
     if valid_commands.include?(command_parts[1])
       $stdout.write("#{command_parts[1]} is a shell builtin\n")
     elsif command_in_path?(command_parts[1])
-      $stdout.write(
-        "#{command_parts[1]} is #{command_in_path?(command_parts[1])}"
-      )
+      pth = command_in_path?(command_parts[1])
+      $stdout.write("#{command_parts[1]} is #{pth})}")
     else
       $stdout.write("#{command_parts[1]}: not found\n")
     end
