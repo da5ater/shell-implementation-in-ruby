@@ -19,7 +19,7 @@ while true
     if valid_commands.include?(command_parts[1])
       $stdout.write("#{command_parts[1]} is a shell builtin\n")
     else
-      $stdout.write("#{command_parts[1]}: command not found\n")
+      $stdout.write("#{command_parts[1]}: not found\n")
     end
   else
     $stdout.write("#{command}: command not found\n")
