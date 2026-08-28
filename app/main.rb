@@ -36,6 +36,8 @@ while true
     end
   when "pwd"
     $stdout.write(Dir.pwd + "\n")
+  when "cd"
+    Dir.chdir(command_parts[1])
   else
     if command_in_path?(command_parts[0])
       system(command)
