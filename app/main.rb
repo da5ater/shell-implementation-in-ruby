@@ -6,9 +6,8 @@ def command_in_path?(cmd)
   path = ENV["PATH"].split(":")
 
   for path_it in path
-    Dir.chdir(path_it) do
-      path_it if (File.exist?(path_it) && File.executable?(path_it))
-    end
+    full_path = file.join(path_it, cmd)
+    path_it if (File.file?(full_path) && File.executable?(full_path))
   end
 end
 
