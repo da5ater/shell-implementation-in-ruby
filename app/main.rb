@@ -7,7 +7,7 @@ def command_in_path?(cmd)
 
   for path_it in path
     Dir.chdir(path_it) do
-      path_it if (FILE.exist?(path_it) && File.executable?(path_it))
+      path_it if (File.exist?(path_it) && File.executable?(path_it))
     end
   end
 end
